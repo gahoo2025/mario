@@ -42,6 +42,34 @@
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
+  // Touch controls for mobile
+  function bindTouchButton(id, code, onPress) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const press = (e) => {
+      e.preventDefault();
+      el.classList.add('active');
+      if (onPress) onPress();
+      else keys[code] = true;
+    };
+    const release = (e) => {
+      e.preventDefault();
+      el.classList.remove('active');
+      if (!onPress) keys[code] = false;
+    };
+    el.addEventListener('touchstart', press, { passive: false });
+    el.addEventListener('touchend', release, { passive: false });
+    el.addEventListener('touchcancel', release, { passive: false });
+    el.addEventListener('mousedown', press);
+    el.addEventListener('mouseup', release);
+    el.addEventListener('mouseleave', release);
+  }
+
+  bindTouchButton('btn-left', 'ArrowLeft');
+  bindTouchButton('btn-right', 'ArrowRight');
+  bindTouchButton('btn-jump', 'Space');
+  bindTouchButton('btn-restart', null, () => restart());
+
   function rectsOverlap(a, b) {
     return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   }

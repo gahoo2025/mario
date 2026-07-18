@@ -2,6 +2,10 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>スーパーマリオ風ゲーム</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
@@ -15,9 +19,22 @@
       <span id="lives">LIVES: 3</span>
       <span id="time">TIME: 300</span>
     </div>
-    <canvas id="game" width="800" height="448"></canvas>
+    <div id="canvas-wrap">
+      <canvas id="game" width="800" height="448"></canvas>
+    </div>
     <div id="message"></div>
-    <p class="hint">← → : 移動 / スペース or ↑ : ジャンプ / R : リスタート</p>
+    <p class="hint">← → : 移動 / スペース or ↑ : ジャンプ / R : リスタート（スマホは下のボタンで操作）</p>
+  </div>
+
+  <div id="touch-controls">
+    <div id="touch-left-group">
+      <button id="btn-left" class="touch-btn" aria-label="左に移動">◀</button>
+      <button id="btn-right" class="touch-btn" aria-label="右に移動">▶</button>
+    </div>
+    <div id="touch-right-group">
+      <button id="btn-restart" class="touch-btn small" aria-label="リスタート">R</button>
+      <button id="btn-jump" class="touch-btn big" aria-label="ジャンプ">JUMP</button>
+    </div>
   </div>
   <script src="game.js"></script>
 </body>
