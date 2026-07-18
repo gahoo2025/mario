@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>スーパーマリオ風ゲーム</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <h1>スーパーマリオ風ゲーム</h1>
+    <div id="hud">
+      <span id="score">SCORE: 0</span>
+      <span id="coins">COIN: 0</span>
+      <span id="lives">LIVES: 3</span>
+      <span id="time">TIME: 300</span>
+    </div>
+    <canvas id="game" width="800" height="448"></canvas>
+    <div id="message"></div>
+    <p class="hint">← → : 移動 / スペース or ↑ : ジャンプ / R : リスタート</p>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
